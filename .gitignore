@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Fichiers temporaires LibreOffice / Excel
+.~lock.*
+~$*
+
+# Sauvegardes locales et exports générés
+edt-aed-sauvegarde*.json
+edt-aed-archive-*.json
+edt-aed.xlsx
+
+# Dépendances éventuelles si le projet évolue
+node_modules/
+dist/
+build/
+
