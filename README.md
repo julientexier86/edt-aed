@@ -4,6 +4,8 @@ Application locale de création, de suivi et de pilotage RH des emplois du temps
 
 Le projet est pensé comme un outil de terrain : rapide à ouvrir, modifiable directement depuis le navigateur, capable de produire des bilans annuels fiables et des documents imprimables sans dépendre d'un serveur.
 
+https://julientexier86.github.io/edt-aed/edt-aed.html
+
 ## Ce que fait l'application
 
 EDT AED permet de construire les plannings hebdomadaires des AED, de suivre leurs heures, leurs contrats, leurs absences, leurs remplacements et leurs bilans annuels.
