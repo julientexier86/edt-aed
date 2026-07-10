@@ -1,5 +1,7 @@
 # EDT AED - Backoffice de vie scolaire
 
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Type](https://img.shields.io/badge/Type-site%20statique-0f766e?logo=html5&logoColor=white) ![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=githubpages&logoColor=white) ![Local](https://img.shields.io/badge/Données-locales-2e7d32)
+
 Application locale de création, de suivi et de pilotage RH des emplois du temps AED pour une vie scolaire.
 
 Le projet est pensé comme un outil de terrain : rapide à ouvrir, modifiable directement depuis le navigateur, capable de produire des bilans annuels fiables et des documents imprimables sans dépendre d'un serveur.
@@ -349,4 +351,3 @@ Prochaines briques possibles :
 ## Licence
 
 Projet interne de gestion de vie scolaire. Licence à préciser selon l'usage prévu.
-
