@@ -57,9 +57,9 @@ Il n'y a pas d'installation obligatoire, pas de serveur obligatoire et pas de co
 ## Fichiers du projet
 
 ```text
-edt-aed.html        Application complète actuelle, autonome
-edt-aed.jsx         Ancienne version React conservée comme référence
-effectifs-etude.xlsx Données source d'effectifs étude utilisées pendant la conception
+edt-aed.html        Application complète, autonome
+vendor/             SheetJS 0.18.5 (export Excel), embarqué pour fonctionner hors ligne
+effectifs-etude.xlsx Effectifs d'étude agrégés (sans nom) utilisés pendant la conception
 AGENTS.md          Note d'intention du projet
 README.md          Documentation du dépôt
 ```
@@ -184,7 +184,8 @@ Cet onglet permet de configurer :
 - les vacances ;
 - la zone scolaire ;
 - la sauvegarde ;
-- la clôture d'année.
+- la clôture d'année ;
+- l'effacement des données de ce navigateur, à faire avant de quitter un poste partagé (double confirmation ; les fichiers JSON exportés ne sont pas touchés).
 
 ## Alternance A/B
 
@@ -294,7 +295,7 @@ L'export Excel génère :
 - un planning général ;
 - une feuille par AED.
 
-Le module Excel est chargé depuis un CDN à la première utilisation.
+Le module Excel (SheetJS) est chargé à la première utilisation depuis le dossier `vendor/`, donc sans connexion. Si la page a été copiée seule, sans ce dossier, il est chargé depuis le CDN cdnjs.
 
 ## Données et confidentialité
 
@@ -322,7 +323,11 @@ Le fichier `edt-aed.html` est autonome :
 - CSS ;
 - JavaScript vanilla ;
 - pas de build ;
-- pas de dépendance locale obligatoire.
+- aucune ressource chargée en ligne (polices système, SheetJS local) ;
+- politique de sécurité (CSP) : aucune connexion réseau, scripts limités à la page, à `vendor/` et au CDN de secours ;
+- thème « La fabrique » du répertoire des projets à l'écran (fond lavande, encre `#161541`, bordures 2 px) ; les impressions gardent leur mise en page sobre ;
+- affichage adapté au téléphone et à la tablette : la grille défile dans sa zone ;
+- accessibilité vérifiée avec axe-core (critères RGAA/WCAG A et AA) : aucune anomalie sur les six onglets.
 
 Le projet se lance donc très facilement, mais il faudra envisager une architecture plus robuste si l'outil devient un véritable backoffice partagé :
 

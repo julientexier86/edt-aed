@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Emploi du temps AED</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +36,7 @@
   .ligne-aed input.nom { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-weight: 500; font-size: 13px; }
   .ligne-aed input.quotite { width: 52px; text-align: right; font-size: 12px; background: #f1f5f9; border: none; border-radius: 4px; padding: 2px 4px; outline: none; }
   .ligne-aed .contrat { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
-  .ligne-aed .contrat label { font-size: 9.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: .03em; }
+  .ligne-aed .contrat label { font-size: 9.5px; color: #5a5a78; text-transform: uppercase; letter-spacing: .03em; }
   .ligne-aed .contrat input, .ligne-aed .contrat select { width: 100%; margin-top: 1px; font-size: 10.5px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 2px 3px; color: #475569; }
   .ligne-aed .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
   .ligne-aed .contact input { width: 100%; font-size: 10.5px; background: #fff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 2px 4px; color: #475569; }
@@ -48,9 +50,9 @@
   .ligne-poste { display: flex; align-items: center; gap: 8px; }
   .pastille { width: 12px; height: 12px; border-radius: 99px; flex-shrink: 0; }
   .ligne-poste input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-size: 13px; }
-  .btn-suppr { border: none; background: none; color: #94a3b8; padding: 2px; display: flex; }
+  .btn-suppr { border: none; background: none; color: #5a5a78; padding: 2px; display: flex; }
   .btn-suppr:hover { color: #f43f5e; }
-  .aide { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+  .aide { font-size: 11px; color: #5a5a78; margin-top: 8px; }
 
   .alerte { display: flex; gap: 6px; font-size: 12.5px; color: #b45309; margin-bottom: 5px; line-height: 1.35; }
   .ok { font-size: 13px; color: #059669; }
@@ -65,11 +67,11 @@
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #e2e8f0; }
   th { background: #f8fafc; font-size: 12px; padding: 5px 8px; }
-  th .ss-total { font-weight: 400; color: #94a3b8; font-size: 11px; }
-  th .case-abs { display: block; font-weight: 400; font-size: 10px; color: #94a3b8; cursor: pointer; }
+  th .ss-total { font-weight: 400; color: #5a5a78; font-size: 11px; }
+  th .case-abs { display: block; font-weight: 400; font-size: 10px; color: #5a5a78; cursor: pointer; }
   th .case-abs.on { color: #e11d48; font-weight: 700; text-transform: uppercase; }
   th .case-abs input { vertical-align: -1px; margin-right: 2px; }
-  td.heure-col, th.heure-col { border: none; background: none; width: 46px; text-align: right; padding-right: 5px; font-size: 10.5px; color: #94a3b8; vertical-align: top; }
+  td.heure-col, th.heure-col { border: none; background: none; width: 46px; text-align: right; padding-right: 5px; font-size: 10.5px; color: #5a5a78; vertical-align: top; }
   td.creneau { height: 4px; padding: 0; cursor: pointer; position: relative; border-top: none; border-bottom: none; }
   td.creneau:hover { background: #f8fafc; }
   td.creneau.occupe { cursor: grab; }
@@ -82,7 +84,7 @@
 
   .entete-grille { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
   .entete-grille h3 { font-size: 15px; }
-  .entete-grille .sous { color: #94a3b8; font-weight: 400; font-size: 13px; }
+  .entete-grille .sous { color: #5a5a78; font-weight: 400; font-size: 13px; }
   .copie { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #64748b; }
   .copie select { font-size: 12px; background: #f1f5f9; border: none; border-radius: 5px; padding: 3px 4px; }
   .copie button { font-size: 12px; padding: 3px 10px; background: #2563eb; color: #fff; border: none; border-radius: 5px; }
@@ -101,8 +103,8 @@
   tr.cran-30 td.presence { border-top: 1px dotted #e2e8f0; }
   tr.cran-60 td.presence { border-top: 1px solid #cbd5e1; }
 
-  .statut-sauvegarde { font-size: 11px; color: #94a3b8; }
-  .heure-col .demi { font-size: 9px; color: #cbd5e1; }
+  .statut-sauvegarde { font-size: 11px; color: #5a5a78; }
+  .heure-col .demi { font-size: 9px; color: #6b6b88; }
   #infobulle { position: fixed; z-index: 50; display: none; background: #1e293b; color: #fff; font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 6px; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 
   /* ---------- Fenêtre de saisie manuelle ---------- */
@@ -143,7 +145,7 @@
   #zone-impression th, #zone-impression td { border: 1px solid #cbd5e1; }
   #zone-impression th { background: #f1f5f9; font-size: 10px; padding: 3px 4px; }
   #zone-impression .h-col { border: none; background: none; width: 38px; text-align: right; padding-right: 4px; font-size: 8.5px; color: #64748b; vertical-align: top; }
-  #zone-impression .h-col .demi { font-size: 7px; color: #cbd5e1; }
+  #zone-impression .h-col .demi { font-size: 7px; color: #6b6b88; }
   #zone-impression td.cr { height: 4px; padding: 0; position: relative; border-top: none; border-bottom: none; }
   #zone-impression tr.cran-30 td.cr { border-top: 1px dotted #cbd5e1; }
   #zone-impression tr.cran-60 td.cr { border-top: 1px solid #94a3b8; }
@@ -156,7 +158,7 @@
   #zone-impression .legende i { width: 9px; height: 9px; }
   #zone-impression td.bloc-jour { font-size: 9.5px; padding: 3px 4px; vertical-align: top; line-height: 1.45; }
   #zone-impression td.centre { font-size: 10px; padding: 3px 4px; text-align: center; }
-  #zone-impression .pied { margin-top: 6px; font-size: 8.5px; color: #94a3b8; text-align: right; }
+  #zone-impression .pied { margin-top: 6px; font-size: 8.5px; color: #5a5a78; text-align: right; }
   #zone-impression .page-bilan { page: bilan; font-size: 9.5px; color: #1e293b; }
   #zone-impression .page-bilan h1 { font-size: 17px; }
   #zone-impression .page-bilan h3 { font-size: 11px; margin: 9px 0 4px; color: #334155; }
@@ -167,17 +169,114 @@
   #zone-impression .fiche-note { color: #64748b; font-size: 8.5px; line-height: 1.35; margin: 3px 0 5px; }
   #zone-impression .fiche-table th { font-size: 8.3px; padding: 2px 3px; }
   #zone-impression .fiche-table td { font-size: 8.5px; padding: 2px 3px; vertical-align: top; line-height: 1.3; }
-  #zone-impression .fiche-table td.muted { color: #94a3b8; text-align: center; }
+  #zone-impression .fiche-table td.muted { color: #5a5a78; text-align: center; }
   #zone-impression .fiche-solde { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 7px; }
+
+  /* =====================================================================
+     THÈME « LA FABRIQUE » (écran uniquement)
+     Repris du Répertoire des projets : fond lavande, encre #161541, bordures
+     2 px, rayons généreux, ombre dure sur les cartes. Polices système : rien
+     n'est chargé en ligne. Les impressions et PDF gardent leur mise en page.
+     ===================================================================== */
+  @media screen {
+    :root { --ink: #161541; --lav: #e5e9ff; --lav-2: #f1f3ff; --muted: #5a5a78; --line: #d5d9f3; --field: #c3c8ec; --accent: #5b3df5; --accent-d: #4528d6; --shadow-hard: 4px 5px 0 var(--ink); }
+    body { font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; background: var(--lav); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 3px solid #ee713a; outline-offset: 2px; }
+
+    header { background: #fff; border-bottom: 2px solid var(--ink); padding: 12px 18px; gap: 12px 16px; position: sticky; top: 0; z-index: 20; }
+    .marque { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; min-width: 0; }
+    .retour { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink); text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; background: var(--lav-2); }
+    .retour:hover { background: var(--lav); }
+    .marque-titre { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+    #titre { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); min-width: 0; width: 100%; }
+    #titre:focus { border-bottom-color: var(--accent); }
+    .outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn { border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 700; padding: 6px 13px; transition: background-color .15s, transform .15s; }
+    .btn:hover { background: var(--lav-2); transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+    .btn-bleu { background: var(--accent); color: #fff; } .btn-bleu:hover { background: var(--accent-d); }
+    .btn-danger { background: #fff; color: #b3261e; border: 2px dashed #b3261e; } .btn-danger:hover { background: #fff1f0; }
+    .btn-ico { color: var(--ink); border-radius: 999px; }
+    .btn-ico:hover { background: var(--lav-2); }
+    .grp-semaine { background: var(--lav-2); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 6px; }
+    #sel-semaine { color: var(--ink); }
+    #format-impression { border: 2px solid var(--field); border-radius: 999px; padding: 6px 10px; color: var(--ink); }
+
+    .conteneur { padding: 20px 18px; gap: 20px; }
+    .carte { border: 2px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow-hard); padding: 16px; }
+    .carte h2 { color: var(--ink); font: 800 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; }
+    .carte-danger { border-style: dashed; border-color: #b3261e; box-shadow: none; }
+    .btn-plus { color: var(--accent); font-weight: 800; border-radius: 999px; }
+    .btn-plus:hover { background: var(--lav-2); }
+
+    .ligne-aed, .ligne-poste { border-radius: 14px; border-width: 2px; }
+    .ligne-aed:hover, .ligne-poste:hover { background: var(--lav-2); }
+    .ligne-aed.actif, .ligne-poste.actif { border-color: var(--ink); background: var(--lav); box-shadow: 2px 3px 0 var(--ink); }
+    .ligne-aed input.quotite { background: #fff; border: 2px solid var(--field); border-radius: 8px; }
+    .ligne-aed .contrat label { color: var(--muted); font-weight: 700; }
+    .ligne-aed .contrat input, .ligne-aed .contrat select, .ligne-aed .contact input { border: 1.5px solid var(--field); border-radius: 8px; color: var(--ink); background: #fff; }
+    .barre { background: var(--line); }
+    .barre > div { background: #0f7a4a; }
+    .heures { color: var(--muted); }
+    .alerte { color: #8a4b00; }
+    .ok { color: #0f7a4a; }
+    .candidat { border: 1.5px solid var(--ink); background: var(--lav-2); border-radius: 999px; }
+
+    .onglets { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .onglet { border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; padding: 7px 15px; }
+    .onglet:hover { background: var(--lav-2); }
+    .onglet.actif { background: var(--accent); color: #fff; border-color: var(--ink); box-shadow: 2px 3px 0 var(--ink); }
+
+    main th { background: var(--lav-2); color: var(--ink); }
+    main th, main td { border-color: var(--line); }
+    .copie select { background: var(--lav-2); border: 1.5px solid var(--field); border-radius: 999px; }
+    .copie button { background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; }
+    td.creneau.deplacement-cible { outline-color: var(--accent); }
+
+    .modal { border: 2px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow-hard); }
+    .modal .boutons button { border-radius: 999px; border: 2px solid var(--ink); font-weight: 700; }
+    .modal .boutons .valider { background: var(--accent); }
+    .modal .boutons .annuler { background: #fff; color: var(--ink); }
+    .modal .champ input, .modal .champ select { border: 2px solid var(--field); border-radius: 10px; }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    /* Téléphone et tablette : la grille défile dans sa zone, rien ne déborde de l'écran */
+    @media (max-width: 900px) {
+      main { width: 100%; }
+      #contenu { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+      .onglets { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 8px; }
+      .onglet { flex: none; }
+    }
+    @media (max-width: 640px) {
+      header { padding: 10px 12px; position: static; }
+      .marque-titre { flex-basis: 100%; order: 2; }
+      #titre { text-overflow: ellipsis; }
+      .marque { flex-basis: 100%; flex-wrap: wrap; gap: 8px; }
+      #titre { font-size: 17px; }
+      .outils { gap: 6px; }
+      .outils .btn { padding: 5px 10px; font-size: 12px; }
+      #format-impression { max-width: 100%; flex: 1 1 100%; }
+      .conteneur { padding: 12px; }
+    }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <input id="titre" value="Emploi du temps AED — Vie scolaire">
-  <span class="statut-sauvegarde" id="statut"></span>
+  <div class="marque">
+    <a class="retour" href="https://julientexier86.github.io/repertoire-projets/" title="Retour au répertoire des projets">← Répertoire</a>
+    <div class="marque-titre">
+      <span class="kicker">La fabrique · Vie scolaire</span>
+      <input id="titre" value="Emploi du temps AED — Vie scolaire" aria-label="Titre du planning">
+    </div>
+    <span class="statut-sauvegarde" id="statut" role="status" aria-live="polite"></span>
+  </div>
+  <div class="outils">
   <span class="grp-semaine">
-    <select id="sel-semaine" onchange="changerSemaine(this.value)"></select>
+    <select id="sel-semaine" onchange="changerSemaine(this.value)" aria-label="Semaine type affichée"></select>
     <button class="btn-ico" onclick="dupliquerSemaine()" title="Dupliquer la semaine courante (semaine B, semaine d'examens...)">⧉</button>
     <button class="btn-ico" onclick="renommerSemaine()" title="Renommer">✏️</button>
     <button class="btn-ico" onclick="supprimerSemaine()" title="Supprimer cette semaine">🗑</button>
@@ -189,7 +288,7 @@
   <button class="btn" onclick="document.getElementById('fichier').click()">📂 Importer</button>
   <button class="btn" onclick="exporterExcel()">📊 Excel</button>
   <input type="file" id="fichier" accept=".json" style="display:none" onchange="importer(event)">
-  <select id="format-impression" title="Format de sortie PDF">
+  <select id="format-impression" title="Format de sortie PDF" aria-label="Format d'impression">
     <option value="aed">PDF — Un AED par page</option>
     <option value="general">PDF — Planning général</option>
     <option value="superpose">PDF — Grille superposée</option>
@@ -197,18 +296,19 @@
     <option value="bilan">PDF — Fiche bilan individuelle</option>
   </select>
   <button class="btn btn-bleu" onclick="imprimer()">🖨 Imprimer / PDF</button>
+  </div>
 </header>
 
 <div id="zone-impression"></div>
 <div id="infobulle"></div>
 
-<div id="voile">
+<div id="voile" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
   <div class="modal">
     <h3 id="modal-titre">Saisie manuelle</h3>
-    <div class="champ"><label>Jour</label><select id="modal-jour"></select></div>
-    <div class="champ"><label>Poste</label><select id="modal-poste"></select></div>
-    <div class="champ"><label>Début</label><input type="time" id="modal-debut" step="300" min="07:30" max="18:30"></div>
-    <div class="champ"><label>Fin</label><input type="time" id="modal-fin" step="300" min="07:30" max="18:30"></div>
+    <div class="champ"><label for="modal-jour">Jour</label><select id="modal-jour"></select></div>
+    <div class="champ"><label for="modal-poste">Poste</label><select id="modal-poste"></select></div>
+    <div class="champ"><label for="modal-debut">Début</label><input type="time" id="modal-debut" step="300" min="07:30" max="18:30"></div>
+    <div class="champ"><label for="modal-fin">Fin</label><input type="time" id="modal-fin" step="300" min="07:30" max="18:30"></div>
     <div class="erreur" id="modal-erreur"></div>
     <div class="boutons">
       <button class="suppr" id="modal-supprimer">Supprimer</button>
@@ -221,11 +321,11 @@
 <div class="conteneur">
   <aside>
     <div class="carte">
-      <h2>Équipe AED <button class="btn-plus" onclick="ajouterAed()">＋</button></h2>
+      <h2>Équipe AED <button class="btn-plus" onclick="ajouterAed()" aria-label="Ajouter un AED" title="Ajouter un AED">＋</button></h2>
       <div id="liste-aeds"></div>
     </div>
     <div class="carte">
-      <h2>Postes <button class="btn-plus" onclick="ajouterPoste()">＋</button></h2>
+      <h2>Postes <button class="btn-plus" onclick="ajouterPoste()" aria-label="Ajouter un poste" title="Ajouter un poste">＋</button></h2>
       <div id="liste-postes"></div>
       <p class="aide">Sélectionnez un poste puis cliquez-glissez sur la grille. Glissez un bloc existant pour le déplacer. La gomme efface. Double-clic sur un bloc (ou une zone vide) pour saisir les horaires au clavier.</p>
     </div>
@@ -236,14 +336,14 @@
   </aside>
 
   <main>
-    <div class="onglets">
+    <nav class="onglets" aria-label="Vues">
       <button class="onglet" id="onglet-aed" onclick="setVue('aed')">👤 Par AED</button>
       <button class="onglet" id="onglet-equipe" onclick="setVue('equipe')">👥 Synthèse équipe</button>
       <button class="onglet" id="onglet-etude" onclick="setVue('etude')">📚 Vision étude</button>
       <button class="onglet" id="onglet-absences" onclick="setVue('absences')">🗓 Absences</button>
       <button class="onglet" id="onglet-annee" onclick="setVue('annee')">📊 Année</button>
       <button class="onglet" id="onglet-reglages" onclick="setVue('reglages')">⚙️ Réglages</button>
-    </div>
+    </nav>
     <div id="contenu"></div>
   </main>
 </div>
@@ -467,14 +567,17 @@ function majBoutonFichierAuto() {
     btn.style.opacity = ".55";
   } else if (fichierAutoPret) {
     btn.textContent = "✓ Fichier lié";
-    btn.style.background = "#059669";
+    btn.style.background = "#0f7a4a";
+    btn.style.color = "#fff";
     btn.title = "Sauvegarde automatique active vers le fichier JSON choisi";
   } else if (fichierAutoHandle) {
     btn.textContent = "🔓 Réautoriser fichier";
-    btn.style.background = "#b45309";
+    btn.style.background = "#9a4a00";
+    btn.style.color = "#fff";
   } else {
     btn.textContent = "🔗 Fichier auto";
     btn.style.background = "";
+    btn.style.color = "";
   }
 }
 async function lierFichierAuto() {
@@ -793,6 +896,7 @@ function rendre() {
   document.getElementById("onglet-absences").className = "onglet" + (vue === "absences" ? " actif" : "");
   document.getElementById("onglet-annee").className = "onglet" + (vue === "annee" ? " actif" : "");
   document.getElementById("onglet-reglages").className = "onglet" + (vue === "reglages" ? " actif" : "");
+  document.querySelectorAll(".onglets .onglet").forEach(b => { if (b.classList.contains("actif")) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   document.getElementById("contenu").innerHTML =
     vue === "aed" ? (aed ? htmlGrille(aed) : "<div class='carte'>Ajoutez un AED pour commencer.</div>") :
     vue === "etude" ? htmlVisionEtude() :
@@ -801,7 +905,7 @@ function rendre() {
     vue === "reglages" ? htmlReglages() : htmlSynthese();
   // rappel de sauvegarde : point rouge sur le bouton JSON si > 7 jours sans export
   const retard = !etat.dernierExport || Date.now() - etat.dernierExport > 7 * 864e5;
-  document.getElementById("btn-json").style.boxShadow = retard ? "0 0 0 2px #fda4af" : "none";
+  document.getElementById("btn-json").style.boxShadow = retard ? "0 0 0 3px #e5484d" : "none";
   majBoutonFichierAuto();
 }
 
@@ -812,9 +916,9 @@ function rendreAeds() {
     const dep = h > a.quotite;
     return `<div class="ligne-aed${a.id === aedActif && vue === "aed" ? " actif" : ""}" onclick="choisirAed('${a.id}')">
       <div class="rang1">
-        <input class="nom" value="${ech(a.nom)}" onclick="event.stopPropagation()" onchange="majAed('${a.id}','nom',this.value)">
-        <input class="quotite" type="number" step="0.5" min="1" max="48" value="${a.quotite}" title="Quotité hebdomadaire (h)" onclick="event.stopPropagation()" onchange="majAed('${a.id}','quotite',this.value)">
-        <button class="btn-suppr" onclick="event.stopPropagation();supprimerAed('${a.id}')">✕</button>
+        <input class="nom" value="${ech(a.nom)}" aria-label="Nom de l'AED" onclick="event.stopPropagation()" onchange="majAed('${a.id}','nom',this.value)">
+        <input class="quotite" type="number" aria-label="Quotité hebdomadaire en heures" step="0.5" min="1" max="48" value="${a.quotite}" title="Quotité hebdomadaire (h)" onclick="event.stopPropagation()" onchange="majAed('${a.id}','quotite',this.value)">
+        <button class="btn-suppr" aria-label="Supprimer ${ech(a.nom)}" title="Supprimer" onclick="event.stopPropagation();supprimerAed('${a.id}')">✕</button>
       </div>
       <div class="contrat" onclick="event.stopPropagation()">
         <label>Type<select title="Type de contrat" onchange="majAed('${a.id}','contratType',this.value)">
@@ -826,8 +930,8 @@ function rendreAeds() {
         <label>1er AED<input type="date" value="${a.statutDepuis || ""}" title="Première prise de fonction comme AED, pour la limite des 6 ans" onchange="majAed('${a.id}','statutDepuis',this.value)"></label>
       </div>
       <div class="contact" onclick="event.stopPropagation()">
-        <input value="${ech(a.telephone || "")}" placeholder="Téléphone" title="Téléphone" onchange="majAed('${a.id}','telephone',this.value)">
-        <input type="email" value="${ech(a.email || "")}" placeholder="Mail" title="Mail" onchange="majAed('${a.id}','email',this.value)">
+        <input type="tel" value="${ech(a.telephone || "")}" placeholder="Téléphone" title="Téléphone" aria-label="Téléphone" onchange="majAed('${a.id}','telephone',this.value)">
+        <input type="email" value="${ech(a.email || "")}" placeholder="Mail" title="Mail" aria-label="Mail" onchange="majAed('${a.id}','email',this.value)">
       </div>
       <div class="rang2">
         <div class="barre"><div class="${dep ? "depasse" : ""}" style="width:${pct}%"></div></div>
@@ -841,8 +945,8 @@ function rendrePostes() {
   document.getElementById("liste-postes").innerHTML = etat.postes.map((p) =>
     `<div class="ligne-poste${p.id === posteActif && !gomme ? " actif" : ""}" onclick="choisirPoste('${p.id}')">
       <span class="pastille" style="background:${COULEURS[p.couleur].fond}"></span>
-      <input value="${ech(p.nom)}" onclick="event.stopPropagation()" onchange="majPoste('${p.id}',this.value)">
-      <button class="btn-suppr" onclick="event.stopPropagation();supprimerPoste('${p.id}')">✕</button>
+      <input value="${ech(p.nom)}" aria-label="Nom du poste" onclick="event.stopPropagation()" onchange="majPoste('${p.id}',this.value)">
+      <button class="btn-suppr" aria-label="Supprimer le poste ${ech(p.nom)}" title="Supprimer" onclick="event.stopPropagation();supprimerPoste('${p.id}')">✕</button>
     </div>`
   ).join("") +
   `<div class="ligne-poste${gomme ? " actif" : ""}" onclick="choisirGomme()">
@@ -885,8 +989,8 @@ function htmlGrille(aed) {
     <div class="entete-grille">
       <h3>${ech(aed.nom)} <span class="sous">— ${fmtH(heuresSemaine(aed.id))} / ${fmtH(aed.quotite)}</span></h3>
       <div class="copie">📋
-        <select onchange="srcCopie=this.value">${optionsJours(srcCopie)}</select> →
-        <select onchange="dstCopie=this.value">${optionsJours(dstCopie)}</select>
+        <select aria-label="Jour à copier" onchange="srcCopie=this.value">${optionsJours(srcCopie)}</select> →
+        <select aria-label="Jour de destination" onchange="dstCopie=this.value">${optionsJours(dstCopie)}</select>
         <button onclick="copierJour()">Copier</button>
       </div>
     </div>
@@ -1118,7 +1222,7 @@ function htmlAnnee() {
     return `<tr>
       <td class="centre">${frDate(e.date)}</td>
       <td class="centre" style="font-weight:600">${aed ? ech(aed.nom) : "?"}</td>
-      <td class="centre">${ech(e.motif)}${e.note ? `<div style="font-size:11px;color:#94a3b8">${ech(e.note)}</div>` : ""}</td>
+      <td class="centre">${ech(e.motif)}${e.note ? `<div style="font-size:11px;color:#5a5a78">${ech(e.note)}</div>` : ""}</td>
       <td class="centre" style="font-weight:700;color:${e.heures >= 0 ? "#059669" : "#e11d48"}">${e.heures >= 0 ? "+" : "−"}${fmtH(Math.abs(e.heures))}</td>
       <td class="centre"><button class="btn-suppr" onclick="supprimerEcriture('${e.id}')">✕</button></td>
     </tr>`;
@@ -1288,10 +1392,10 @@ function htmlReglages() {
   const semAuj = semainePourDate(aujourdhuiIso());
   const numAuj = numeroSemaineIso(aujourdhuiIso());
   const vacs = r.vacances.slice().sort((a, b) => a.du.localeCompare(b.du)).map((v) => `<tr>
-    <td style="padding:3px 4px"><input value="${ech(v.nom)}" onchange="majVacance('${v.id}','nom',this.value)" style="font-size:12.5px;width:150px"></td>
-    <td style="padding:3px 4px"><input type="date" value="${v.du}" onchange="majVacance('${v.id}','du',this.value)" style="font-size:12.5px"></td>
-    <td style="padding:3px 4px"><input type="date" value="${v.au}" onchange="majVacance('${v.id}','au',this.value)" style="font-size:12.5px"></td>
-    <td style="text-align:center"><button class="btn-suppr" onclick="supprimerVacance('${v.id}')">✕</button></td>
+    <td style="padding:3px 4px"><input value="${ech(v.nom)}" aria-label="Nom de la période" onchange="majVacance('${v.id}','nom',this.value)" style="font-size:12.5px;width:150px"></td>
+    <td style="padding:3px 4px"><input type="date" value="${v.du}" aria-label="Premier jour de ${ech(v.nom)}" onchange="majVacance('${v.id}','du',this.value)" style="font-size:12.5px"></td>
+    <td style="padding:3px 4px"><input type="date" value="${v.au}" aria-label="Dernier jour de ${ech(v.nom)}" onchange="majVacance('${v.id}','au',this.value)" style="font-size:12.5px"></td>
+    <td style="text-align:center"><button class="btn-suppr" aria-label="Supprimer ${ech(v.nom)}" onclick="supprimerVacance('${v.id}')">✕</button></td>
   </tr>`).join("");
   const feries = feriesAnneeScolaire().map(([iso, nom]) =>
     `<span style="display:inline-block;background:#f1f5f9;border-radius:5px;padding:2px 8px;margin:2px;font-size:12px"${estVacancesIso(iso) ? ' title="Pendant les vacances"' : ""}>${frDate(iso)} · ${nom}${estVacancesIso(iso) ? " 🏖" : ""}</span>`).join("");
@@ -1352,7 +1456,25 @@ function htmlReglages() {
     <p class="aide" style="margin-bottom:8px">Les données restent aussi dans ce navigateur, mais vous pouvez lier un fichier JSON : chaque modification y sera écrite automatiquement après autorisation. Fichier auto : <b>${statutFichier}</b>. Dernier export manuel : <b>${dernierExport}</b>.</p>
     <button class="btn" onclick="lierFichierAuto()">🔗 Lier / réautoriser un fichier</button>
     <button class="btn" onclick="exporter()">💾 Exporter maintenant</button>
+  </div>
+  <div class="carte carte-danger">
+    <h3 style="font-size:15px;margin-bottom:6px">Effacer les données de ce navigateur</h3>
+    <p class="aide" style="margin-bottom:8px">À faire avant de quitter un poste partagé. Supprime de ce navigateur l'équipe, les contacts, les contrats, les plannings, les absences et le lien vers le fichier automatique. Les fichiers JSON déjà exportés ne sont pas touchés : exportez d'abord si besoin.</p>
+    <button class="btn btn-danger" onclick="effacerDonneesNavigateur()">🗑 Effacer les données de ce navigateur</button>
   </div>`;
+}
+
+async function effacerDonneesNavigateur() {
+  if (!confirm("Effacer toutes les données EDT AED de ce navigateur ?\n\nÉquipe, contacts, contrats, plannings et absences seront supprimés de cet ordinateur. Pensez à exporter une sauvegarde JSON avant.")) return;
+  const mot = prompt("Pour confirmer, tapez EFFACER en majuscules.");
+  if (mot !== "EFFACER") { alert("Rien n'a été effacé."); return; }
+  try { localStorage.removeItem(CLE); } catch (e) {}
+  try { if ("indexedDB" in window) indexedDB.deleteDatabase("edt-aed-fichier-auto"); } catch (e) {}
+  fichierAutoHandle = null;
+  fichierAutoPret = false;
+  sauver = () => {};
+  alert("Les données ont été effacées de ce navigateur. La page va se recharger.");
+  location.reload();
 }
 
 // ---------- Onglet Absences ----------
@@ -1365,7 +1487,7 @@ function htmlAbsences() {
     return `<tr>
       <td class="centre" style="font-weight:600">${aed ? ech(aed.nom) : "?"}</td>
       <td class="centre">${frDate(abs.du)}${abs.au !== abs.du ? " → " + frDate(abs.au) : ""}${etat.reglages.alternance?.mode === "paireImpaire" && semaines.length ? `<div style="font-size:11px;color:#64748b">${semaines.map(ech).join(" / ")}</div>` : ""}</td>
-      <td class="centre">${ech(abs.motif)}${abs.note ? `<div style="font-size:11px;color:#94a3b8">${ech(abs.note)}</div>` : ""}</td>
+      <td class="centre">${ech(abs.motif)}${abs.note ? `<div style="font-size:11px;color:#5a5a78">${ech(abs.note)}</div>` : ""}</td>
       <td class="centre">${jours.length}</td>
       <td class="centre" style="font-weight:600;color:${heures && abs.rattraper ? "#e11d48" : "#94a3b8"}">${fmtH(heures)}</td>
       <td class="centre"><input type="checkbox"${abs.rattraper ? " checked" : ""} onchange="majRattraper('${abs.id}',this.checked)" title="Cette absence crée-t-elle une dette d'heures ?"></td>
@@ -1552,7 +1674,7 @@ function htmlBesoins() {
     const crA = heureVersCr(b.debut), crB = heureVersCr(b.fin);
     const jours = b.jour === "Tous" ? JOURS : [b.jour];
     const couverture = JOURS.map((j) => {
-      if (!jours.includes(j)) return `<td class="centre" style="color:#cbd5e1">·</td>`;
+      if (!jours.includes(j)) return `<td class="centre" style="color:#6b6b88">·</td>`;
       const m = crB > crA ? minPoste(j, b.posteId, crA, crB) : 0;
       const ok = m >= b.n;
       return `<td class="centre" style="font-weight:600;background:${ok ? "#dcfce7" : "#fee2e2"};color:${ok ? "#166534" : "#b91c1c"}">${m}/${b.n}</td>`;
@@ -1593,7 +1715,7 @@ function htmlEquite() {
         total += PAS / 60;
       }
     return `<tr><td class="centre" style="text-align:left;font-weight:500">${ech(a.nom)}</td>` +
-      etat.postes.map((p) => `<td class="centre">${parPoste[p.id] ? fmtH(parPoste[p.id]) : "<span style='color:#cbd5e1'>—</span>"}</td>`).join("") +
+      etat.postes.map((p) => `<td class="centre">${parPoste[p.id] ? fmtH(parPoste[p.id]) : "<span style='color:#6b6b88'>—</span>"}</td>`).join("") +
       `<td class="centre" style="font-weight:600">${fmtH(total)}</td></tr>`;
   }).join("");
   return `<div class="carte" style="margin-bottom:14px">
@@ -1620,8 +1742,8 @@ function htmlSynthese() {
     const b = alternanceAuto ? bilanAed(a) : null;
     const annuel = alternanceAuto ? b.projection : total * sem;
     const ecartAnnuel = alternanceAuto ? b.ecart : ecart * sem;
-    const couleurEcart = ecart > 0 ? "#e11d48" : ecart < 0 ? "#d97706" : "#059669";
-    const couleurAnnuel = ecartAnnuel < 0 ? "#e11d48" : ecartAnnuel > 0 ? "#d97706" : "#059669";
+    const couleurEcart = ecart > 0 ? "#b3261e" : ecart < 0 ? "#8a4b00" : "#0f7a4a";
+    const couleurAnnuel = ecartAnnuel < 0 ? "#b3261e" : ecartAnnuel > 0 ? "#8a4b00" : "#0f7a4a";
     return `<tr><td class="centre" style="text-align:left;font-weight:500">${ech(a.nom)}</td>` +
       JOURS.map((j) => `<td class="centre">${heuresJour(a.id, j) ? fmtH(heuresJour(a.id, j)) : "—"}</td>`).join("") +
       `<td class="centre" style="font-weight:600">${fmtH(total)}</td>
@@ -1965,10 +2087,10 @@ function htmlVisionEtude() {
         fond = mn < requis ? "#fee2e2" : capaCouverte(mn) - eff <= 5 ? "#fef9c3" : "#dcfce7";
         detail = `<div class="detail">AED étude : <b>${mn === mx ? mn : mn + "–" + mx}</b> · requis : <b>${requis}</b> (${capaCouverte(requis)} pl.)</div>`;
       } else if (eff !== "" && eff === 0) {
-        detail = `<div class="detail" style="color:#94a3b8">—</div>`;
+        detail = `<div class="detail" style="color:#5a5a78">—</div>`;
       }
       return `<td class="cell-etude" style="background:${fond}">
-        <input class="eff" type="number" min="0" value="${eff}" onchange="majEffectif('${jour}',${i},this.value)"> élèves
+        <input class="eff" type="number" min="0" value="${eff}" aria-label="Effectif en étude, ${jour} ${label}" onchange="majEffectif('${jour}',${i},this.value)"> élèves
         ${detail}
       </td>`;
     }).join("");
@@ -2080,7 +2202,7 @@ function htmlImpressionGeneral() {
     const cellules = JOURS.map((jour) => {
       if (estAbsent(a.id, jour)) return `<td class="bloc-jour" style="color:#e11d48;text-align:center;font-weight:700">ABSENT</td>`;
       const bs = blocs(a.id, jour);
-      if (!bs.length) return `<td class="bloc-jour" style="color:#cbd5e1;text-align:center">—</td>`;
+      if (!bs.length) return `<td class="bloc-jour" style="color:#6b6b88;text-align:center">—</td>`;
       return `<td class="bloc-jour">${bs.map((b) => {
         const p = posteParId(b.pid);
         return `<span style="white-space:nowrap"><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${p ? COULEURS[p.couleur].fond : "#ccc"}"></i> <b>${labelHeure(b.debut)}–${labelHeure(b.fin)}</b> ${p ? ech(p.nom) : "?"}</span>`;
@@ -2166,7 +2288,7 @@ function semainesReferenceFiche() {
 
 function cellulePlanningFiche(planning, aedId, jour) {
   const bs = blocsDansPlanning(planning, aedId, jour);
-  if (!bs.length) return `<span style="color:#cbd5e1">—</span>`;
+  if (!bs.length) return `<span style="color:#6b6b88">—</span>`;
   return bs.map((b) => {
     const p = posteParId(b.pid);
     return `<span style="display:block;white-space:nowrap;margin:1px 0">
@@ -2210,7 +2332,7 @@ function htmlAbsencesFiche(aed) {
       <td class="centre">${jours.length || "—"}</td>
       <td class="centre">${heures ? fmtH(heures) : "—"}</td>
       <td class="centre" style="font-weight:700;color:${abs.rattraper && heures ? "#e11d48" : "#059669"}">${abs.rattraper && heures ? "−" + fmtH(heures) : "0h00"}</td>
-      <td>${semaines.length ? semaines.map(ech).join(" / ") : `<span style="color:#cbd5e1">—</span>`}</td>
+      <td>${semaines.length ? semaines.map(ech).join(" / ") : `<span style="color:#6b6b88">—</span>`}</td>
     </tr>`;
   }).join("");
   return `<h3>Absences de l'année</h3>
@@ -2283,11 +2405,15 @@ function chargerSheetJS() {
   if (window.XLSX) return Promise.resolve();
   if (sheetJSPret) return sheetJSPret;
   sheetJSPret = new Promise((ok, ko) => {
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-    s.onload = ok;
-    s.onerror = () => { sheetJSPret = null; ko(); };
-    document.head.appendChild(s);
+    // Copie locale (vendor/) d'abord : export possible hors ligne ; le CDN ne sert que si la page a été copiée seule.
+    const charger = (src, suite) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = ok;
+      s.onerror = suite;
+      document.head.appendChild(s);
+    };
+    charger("vendor/xlsx.full.min.js", () => charger("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", () => { sheetJSPret = null; ko(); }));
   });
   return sheetJSPret;
 }
@@ -2361,7 +2487,7 @@ function htmlImpressionJour() {
       const bs = blocs(a.id, jour);
       let contenu;
       if (abs) contenu = `<span style="color:#e11d48;font-weight:700">ABSENT</span>`;
-      else if (!bs.length) contenu = `<span style="color:#cbd5e1">—</span>`;
+      else if (!bs.length) contenu = `<span style="color:#6b6b88">—</span>`;
       else contenu = bs.map((b) => {
         const p = posteParId(b.pid);
         return `<span style="white-space:nowrap;display:inline-block;margin:1px 8px 1px 0;padding:2px 7px;border-radius:5px;background:${p ? COULEURS[p.couleur].fond : "#eee"};color:${p ? COULEURS[p.couleur].texte : "#333"};font-size:10.5px">
