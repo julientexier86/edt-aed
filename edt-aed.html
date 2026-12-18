@@ -349,6 +349,134 @@
 </div>
 
 <script>
+/* Fenêtres de dialogue de l'application (remplacent alert, confirm et prompt du navigateur).
+ * uiAlert(message)                → Promise<void>
+ * uiConfirm(message, options)     → Promise<boolean>   options : { ok, annuler, danger }
+ * uiPrompt(message, défaut, opts) → Promise<string|null>
+ * Accessibles : rôle alertdialog, focus piégé dans la fenêtre, Échap = annuler, Entrée = valider,
+ * le focus revient à l'élément d'origine. Le texte est inséré comme texte (jamais comme HTML). */
+(function () {
+  "use strict";
+  const STYLE = `
+.uid-voile{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,21,65,.45)}
+.uid-boite{background:#fff;color:#161541;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;border:2px solid #161541;border-radius:22px;box-shadow:4px 5px 0 #161541;padding:22px 22px 18px;font:15px/1.5 "Geist","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+.uid-titre{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.uid-texte{margin:0;white-space:pre-line}
+.uid-champ{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:9px 12px;font:inherit;color:#161541;background:#fff;border:2px solid #c3c8ec;border-radius:12px}
+.uid-champ:focus{outline:none;border-color:#5b3df5;box-shadow:0 0 0 4px rgba(91,61,245,.18)}
+.uid-boutons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+.uid-bouton{font:inherit;font-weight:700;padding:8px 18px;border-radius:999px;border:2px solid #161541;background:#fff;color:#161541;cursor:pointer}
+.uid-bouton:hover{background:#f1f3ff}
+.uid-bouton.uid-ok{background:#5b3df5;color:#fff}
+.uid-bouton.uid-ok:hover{background:#4528d6}
+.uid-bouton.uid-danger{background:#b3261e;color:#fff}
+.uid-bouton:focus-visible,.uid-champ:focus-visible{outline:3px solid #ee713a;outline-offset:2px}
+@media print{.uid-voile{display:none}}`;
+  let fileAttente = Promise.resolve();
+
+  function injecterStyle() {
+    if (document.getElementById("uid-style")) return;
+    const s = document.createElement("style");
+    s.id = "uid-style";
+    s.textContent = STYLE;
+    document.head.appendChild(s);
+  }
+
+  function ouvrir({ message, titre, champ, defaut, ok, annuler, danger }) {
+    injecterStyle();
+    return new Promise((resoudre) => {
+      const origine = document.activeElement;
+      const voile = document.createElement("div");
+      voile.className = "uid-voile";
+      const boite = document.createElement("div");
+      boite.className = "uid-boite";
+      boite.setAttribute("role", "alertdialog");
+      boite.setAttribute("aria-modal", "true");
+      const idTexte = "uid-t" + Math.random().toString(36).slice(2);
+      boite.setAttribute("aria-describedby", idTexte);
+      if (titre) {
+        const h = document.createElement("h2");
+        h.className = "uid-titre";
+        h.id = idTexte + "-h";
+        h.textContent = titre;
+        boite.setAttribute("aria-labelledby", h.id);
+        boite.appendChild(h);
+      } else {
+        boite.setAttribute("aria-label", "Message");
+      }
+      const p = document.createElement("p");
+      p.className = "uid-texte";
+      p.id = idTexte;
+      p.textContent = String(message == null ? "" : message);
+      boite.appendChild(p);
+      let input = null;
+      if (champ) {
+        input = document.createElement("input");
+        input.type = "text";
+        input.className = "uid-champ";
+        input.value = defaut == null ? "" : String(defaut);
+        input.setAttribute("aria-labelledby", idTexte);
+        boite.appendChild(input);
+      }
+      const barre = document.createElement("div");
+      barre.className = "uid-boutons";
+      let bAnnuler = null;
+      if (annuler !== false) {
+        bAnnuler = document.createElement("button");
+        bAnnuler.type = "button";
+        bAnnuler.className = "uid-bouton";
+        bAnnuler.textContent = annuler || "Annuler";
+        barre.appendChild(bAnnuler);
+      }
+      const bOk = document.createElement("button");
+      bOk.type = "button";
+      bOk.className = "uid-bouton " + (danger ? "uid-danger" : "uid-ok");
+      bOk.textContent = ok || "OK";
+      barre.appendChild(bOk);
+      boite.appendChild(barre);
+      voile.appendChild(boite);
+      document.body.appendChild(voile);
+
+      const fermer = (valeur) => {
+        document.removeEventListener("keydown", clavier, true);
+        voile.remove();
+        if (origine && typeof origine.focus === "function" && document.contains(origine)) origine.focus();
+        resoudre(valeur);
+      };
+      const valider = () => fermer(champ ? input.value : true);
+      const renoncer = () => fermer(champ ? null : (annuler === false ? true : false));
+      bOk.addEventListener("click", valider);
+      if (bAnnuler) bAnnuler.addEventListener("click", renoncer);
+      voile.addEventListener("mousedown", (e) => { if (e.target === voile && annuler !== false) renoncer(); });
+      function clavier(e) {
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); renoncer(); }
+        else if (e.key === "Enter" && (e.target === input || e.target === bOk || !champ) && e.target !== bAnnuler) { e.preventDefault(); e.stopPropagation(); valider(); }
+        else if (e.key === "Tab") {
+          const f = [...boite.querySelectorAll("input,button")];
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+      }
+      document.addEventListener("keydown", clavier, true);
+      (input || (danger && bAnnuler) || bOk).focus();
+      if (input) input.select();
+    });
+  }
+
+  // Les fenêtres s'enchaînent : une seule à la fois, dans l'ordre des demandes.
+  function enFile(options) {
+    const suite = fileAttente.then(() => ouvrir(options));
+    fileAttente = suite.catch(() => {});
+    return suite;
+  }
+
+  window.uiAlert = (message, opts = {}) => enFile({ message, titre: opts.titre, ok: opts.ok || "OK", annuler: false }).then(() => undefined);
+  window.uiConfirm = (message, opts = {}) => enFile({ message, titre: opts.titre, ok: opts.ok || "Confirmer", annuler: opts.annuler || "Annuler", danger: !!opts.danger });
+  window.uiPrompt = (message, defaut = "", opts = {}) => enFile({ message, titre: opts.titre, champ: true, defaut, ok: opts.ok || "Valider", annuler: opts.annuler || "Annuler" });
+})();
+</script>
+<script>
 "use strict";
 // ---------- Constantes ----------
 const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
@@ -582,7 +710,7 @@ function majBoutonFichierAuto() {
 }
 async function lierFichierAuto() {
   if (!("showSaveFilePicker" in window)) {
-    alert("La sauvegarde automatique sur fichier nécessite Chrome ou Edge. L'export JSON manuel reste disponible.");
+    (await uiAlert("La sauvegarde automatique sur fichier nécessite Chrome ou Edge. L'export JSON manuel reste disponible."));
     return;
   }
   try {
@@ -596,7 +724,7 @@ async function lierFichierAuto() {
     majBoutonFichierAuto();
     await ecrireSauvegardeFichier(true);
   } catch (e) {
-    if (e.name !== "AbortError") alert("Impossible de lier le fichier de sauvegarde.");
+    if (e.name !== "AbortError") (await uiAlert("Impossible de lier le fichier de sauvegarde."));
   }
 }
 function programmerSauvegardeFichier() {
@@ -764,8 +892,8 @@ function ajouterAed() {
   };
   etat.aeds.push(a); aedActif = a.id; vue = "aed"; sauver(); rendre();
 }
-function supprimerAed(id) {
-  if (!confirm("Supprimer cet AED et son planning ?")) return;
+async function supprimerAed(id) {
+  if (!(await uiConfirm("Supprimer cet AED et son planning ?"))) return;
   etat.aeds = etat.aeds.filter((a) => a.id !== id);
   delete etat.planning[id];
   if (aedActif === id) aedActif = etat.aeds[0]?.id;
@@ -785,8 +913,8 @@ function ajouterPoste() {
   const p = { id: genId("p"), nom: "Nouveau poste", couleur: etat.postes.length % COULEURS.length };
   etat.postes.push(p); posteActif = p.id; gomme = false; sauver(); rendre();
 }
-function supprimerPoste(id) {
-  if (!confirm("Supprimer ce poste ? Les créneaux associés seront effacés.")) return;
+async function supprimerPoste(id) {
+  if (!(await uiConfirm("Supprimer ce poste ? Les créneaux associés seront effacés."))) return;
   etat.postes = etat.postes.filter((p) => p.id !== id);
   for (const jours of Object.values(etat.planning))
     for (const crs of Object.values(jours))
@@ -823,22 +951,22 @@ function changerSemaine(id) {
   pileAnnuler = []; pileRefaire = [];
   sauver(); rendre();
 }
-function dupliquerSemaine() {
-  const nom = prompt("Nom de la nouvelle semaine :", "Semaine " + String.fromCharCode(65 + etat.semaines.length));
+async function dupliquerSemaine() {
+  const nom = (await uiPrompt("Nom de la nouvelle semaine :", "Semaine " + String.fromCharCode(65 + etat.semaines.length)));
   if (!nom) return;
   const s = { id: genId("s"), nom, planning: JSON.parse(JSON.stringify(etat.planning)) };
   etat.semaines.push(s);
   changerSemaine(s.id);
 }
-function renommerSemaine() {
+async function renommerSemaine() {
   const act = semaineActive();
-  const nom = prompt("Nom de la semaine :", act.nom);
+  const nom = (await uiPrompt("Nom de la semaine :", act.nom));
   if (nom) { act.nom = nom; sauver(); rendre(); }
 }
-function supprimerSemaine() {
-  if (etat.semaines.length <= 1) { alert("Impossible de supprimer la dernière semaine."); return; }
+async function supprimerSemaine() {
+  if (etat.semaines.length <= 1) { (await uiAlert("Impossible de supprimer la dernière semaine.")); return; }
   const act = semaineActive();
-  if (!confirm(`Supprimer « ${act.nom} » et son planning ?`)) return;
+  if (!(await uiConfirm(`Supprimer « ${act.nom} » et son planning ?`))) return;
   etat.semaines = etat.semaines.filter((s) => s.id !== act.id);
   changerSemaine(etat.semaines[0].id);
 }
@@ -876,8 +1004,8 @@ function importer(e) {
         etat = migrer(d); aedActif = d.aeds[0]?.id; posteActif = d.postes[0]?.id;
         normaliser();
         sauver(); rendre();
-      } else alert("Fichier invalide.");
-    } catch (err) { alert("Fichier illisible."); }
+      } else uiAlert("Fichier invalide.");
+    } catch (err) { uiAlert("Fichier illisible."); }
   };
   lecteur.readAsText(f);
   e.target.value = "";
@@ -1098,8 +1226,8 @@ function ajouterAbsence() {
   const motif = document.getElementById("abs-motif").value;
   const note = document.getElementById("abs-note").value.trim();
   const rattraper = document.getElementById("abs-rattraper").checked;
-  if (!aedId || !du) { alert("Choisissez un AED et une date de début."); return; }
-  if (au < du) { alert("La date de fin est avant le début."); return; }
+  if (!aedId || !du) { uiAlert("Choisissez un AED et une date de début."); return; }
+  if (au < du) { uiAlert("La date de fin est avant le début."); return; }
   etat.absencesAn.push({ id: genId("abs"), aedId, du, au, motif, note, rattraper });
   sauver(); rendre();
 }
@@ -1171,7 +1299,7 @@ function ajouterEcriture() {
   const motif = document.getElementById("ecr-motif").value;
   let heures = parseFloat(document.getElementById("ecr-heures").value);
   const note = document.getElementById("ecr-note").value.trim();
-  if (!aedId || !date || !heures) { alert("Choisissez un AED, une date et une durée non nulle."); return; }
+  if (!aedId || !date || !heures) { uiAlert("Choisissez un AED, une date et une durée non nulle."); return; }
   if (motif === "Récupération" && heures > 0) heures = -heures; // une récup se décompte
   etat.heuresJournal.push({ id: genId("e"), aedId, date, heures, motif, note });
   sauver(); rendre();
@@ -1290,8 +1418,8 @@ function majAlternance(champ, val) {
   normaliserAlternance();
   sauver(); rendre();
 }
-function rechargerVacances() {
-  if (!confirm(`Remplacer la liste des vacances par celles de la zone ${etat.reglages.zone} (2026-2027) ?`)) return;
+async function rechargerVacances() {
+  if (!(await uiConfirm(`Remplacer la liste des vacances par celles de la zone ${etat.reglages.zone} (2026-2027) ?`))) return;
   etat.reglages.vacances = vacancesZone(etat.reglages.zone);
   sauver(); rendre();
 }
@@ -1361,9 +1489,9 @@ function preparerEtatAnneeSuivante() {
     dernierExport: null,
   };
 }
-function cloturerAnnee() {
+async function cloturerAnnee() {
   const annee = anneeScolaireLibelle();
-  if (!confirm(`Clôturer l'année scolaire ${annee} ?\n\nUne archive JSON complète sera téléchargée, puis l'application repartira sur l'année suivante avec l'équipe et les postes conservés.`)) return;
+  if (!(await uiConfirm(`Clôturer l'année scolaire ${annee} ?\n\nUne archive JSON complète sera téléchargée, puis l'application repartira sur l'année suivante avec l'équipe et les postes conservés.`))) return;
   const maintenant = new Date();
   const archive = {
     ...JSON.parse(JSON.stringify(etat)),
@@ -1381,7 +1509,7 @@ function cloturerAnnee() {
   vue = "reglages";
   pileAnnuler = []; pileRefaire = [];
   sauver(); rendre();
-  alert("Année clôturée. Les vacances ont été décalées d'un an automatiquement : pensez à les vérifier dans Réglages.");
+  (await uiAlert("Année clôturée. Les vacances ont été décalées d'un an automatiquement : pensez à les vérifier dans Réglages."));
 }
 
 function htmlReglages() {
@@ -1465,15 +1593,15 @@ function htmlReglages() {
 }
 
 async function effacerDonneesNavigateur() {
-  if (!confirm("Effacer toutes les données EDT AED de ce navigateur ?\n\nÉquipe, contacts, contrats, plannings et absences seront supprimés de cet ordinateur. Pensez à exporter une sauvegarde JSON avant.")) return;
-  const mot = prompt("Pour confirmer, tapez EFFACER en majuscules.");
-  if (mot !== "EFFACER") { alert("Rien n'a été effacé."); return; }
+  if (!(await uiConfirm("Effacer toutes les données EDT AED de ce navigateur ?\n\nÉquipe, contacts, contrats, plannings et absences seront supprimés de cet ordinateur. Pensez à exporter une sauvegarde JSON avant."))) return;
+  const mot = (await uiPrompt("Pour confirmer, tapez EFFACER en majuscules."));
+  if (mot !== "EFFACER") { (await uiAlert("Rien n'a été effacé.")); return; }
   try { localStorage.removeItem(CLE); } catch (e) {}
   try { if ("indexedDB" in window) indexedDB.deleteDatabase("edt-aed-fichier-auto"); } catch (e) {}
   fichierAutoHandle = null;
   fichierAutoPret = false;
   sauver = () => {};
-  alert("Les données ont été effacées de ce navigateur. La page va se recharger.");
+  (await uiAlert("Les données ont été effacées de ce navigateur. La page va se recharger."));
   location.reload();
 }
 
@@ -1846,7 +1974,7 @@ function terminerDeplacementBloc() {
   const identique = ctx.cibleJour === ctx.jourOrigine && ctx.cibleA === ctx.a;
   if (!ctx.deplace || identique) return;
   if (!deplacementValide(ctx)) {
-    alert("Déplacement impossible : la destination contient déjà un bloc ou une indisponibilité.");
+    uiAlert("Déplacement impossible : la destination contient déjà un bloc ou une indisponibilité.");
     return;
   }
   pousserHistorique(ctx.snap);
@@ -2475,7 +2603,7 @@ function exporterExcel() {
 
     XLSX.writeFile(wb, "edt-aed.xlsx");
   }).catch(() =>
-    alert("L'export Excel nécessite une connexion internet (téléchargement du module à la première utilisation).")
+    uiAlert("L'export Excel nécessite une connexion internet (téléchargement du module à la première utilisation).")
   );
 }
 
